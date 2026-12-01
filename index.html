@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enigames Estudio · Apps y juegos hechos en México</title>
+  <meta name="description" content="Enigames Estudio crea apps y juegos hechos en Nuevo León, México. Creadores de UBI: los negocios de tu colonia en un mapa.">
+  <meta property="og:title" content="Enigames Estudio">
+  <meta property="og:description" content="Apps y juegos hechos en México. Creadores de UBI.">
+  <meta property="og:image" content="icono.png">
+  <meta name="theme-color" content="#0a0610">
+  <link rel="icon" href="icono.png">
+  <style>
+    :root {
+      --fondo: #0a0610;
+      --fondo2: #120a1c;
+      --tarjeta: #171022;
+      --borde: #2a1d3d;
+      --morado: #8f3fd6;
+      --lila: #c9a6ef;
+      --texto: #ece6f5;
+      --suave: #a99bbd;
+      --ubi: #1e88e5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--fondo);
+      color: var(--texto);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: var(--lila); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .contenido { max-width: 980px; margin: 0 auto; padding: 0 22px; }
+
+    /* Barra */
+    header.barra {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(10, 6, 16, .82);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--borde);
+    }
+    header.barra .contenido {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px;
+    }
+    .marca { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .5px; color: var(--texto); }
+    .marca img { width: 34px; height: 34px; border-radius: 50%; }
+    nav a { color: var(--suave); margin-left: 18px; font-size: 15px; }
+    nav a:hover { color: var(--texto); text-decoration: none; }
+
+    /* Portada */
+    .portada {
+      position: relative;
+      text-align: center;
+      padding: 90px 0 80px;
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 40%, rgba(143, 63, 214, .35), transparent 70%),
+        radial-gradient(ellipse 40% 35% at 20% 80%, rgba(143, 63, 214, .12), transparent 70%),
+        var(--fondo);
+    }
+    .portada img.logo {
+      width: min(560px, 88vw);
+      filter: drop-shadow(0 0 28px rgba(143, 63, 214, .55));
+      animation: flotar 6s ease-in-out infinite;
+    }
+    @keyframes flotar {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .portada .etiqueta {
+      display: inline-block;
+      margin-top: 26px;
+      padding: 6px 16px;
+      border: 1px solid var(--borde);
+      border-radius: 99px;
+      color: var(--lila);
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+    .portada h1 {
+      margin-top: 18px;
+      font-size: clamp(26px, 5vw, 40px);
+      line-height: 1.2;
+    }
+    .portada p {
+      max-width: 560px;
+      margin: 14px auto 0;
+      color: var(--suave);
+      font-size: 17px;
+    }
+    .botones { margin-top: 30px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .boton {
+      display: inline-block;
+      padding: 13px 26px;
+      border-radius: 14px;
+      font-weight: 700;
+      transition: transform .15s, box-shadow .15s;
+    }
+    .boton:hover { text-decoration: none; transform: translateY(-2px); }
+    .boton.lleno { background: var(--morado); color: #fff; box-shadow: 0 8px 24px rgba(143, 63, 214, .35); }
+    .boton.borde { border: 1px solid var(--borde); color: var(--texto); }
+
+    /* Secciones */
+    section { padding: 70px 0; }
+    section.alterna { background: var(--fondo2); border-top: 1px solid var(--borde); border-bottom: 1px solid var(--borde); }
+    h2 { font-size: 28px; margin-bottom: 8px; }
+    .sub { color: var(--suave); margin-bottom: 30px; }
+
+    /* Apps */
+    .app {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 24px;
+      align-items: center;
+      background: var(--tarjeta);
+      border: 1px solid var(--borde);
+      border-radius: 24px;
+      padding: 26px;
+    }
+    .app img { width: 120px; height: 120px; border-radius: 28px; box-shadow: 0 10px 30px rgba(30, 136, 229, .3); }
+    .app h3 { font-size: 24px; }
+    .app .lema { color: var(--ubi); font-weight: 700; margin-bottom: 8px; }
+    .app p { color: var(--suave); }
+    .pildoras { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
+    .pildoras span {
+      font-size: 13px;
+      padding: 5px 12px;
+      border-radius: 99px;
+      background: rgba(30, 136, 229, .14);
+      color: #8cc4f5;
+    }
+    .app .enlaces { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .app .boton.ubi { background: var(--ubi); color: #fff; padding: 11px 22px; }
+    .app .enlaces a.chico { font-size: 14px; color: var(--suave); }
+
+    .pronto {
+      margin-top: 18px;
+      text-align: center;
+      border: 1px dashed var(--borde);
+      border-radius: 24px;
+      padding: 30px;
+      color: var(--suave);
+    }
+    .pronto b { color: var(--lila); }
+
+    /* Nosotros */
+    .valores { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .valor { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 20px; padding: 22px; }
+    .valor .ico { font-size: 28px; }
+    .valor h3 { margin: 8px 0 4px; font-size: 18px; }
+    .valor p { color: var(--suave); font-size: 15px; }
+
+    /* Contacto */
+    .contacto { text-align: center; }
+    .contacto .correo {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: clamp(17px, 4vw, 22px);
+      font-weight: 700;
+      padding: 14px 24px;
+      border-radius: 16px;
+      background: var(--tarjeta);
+      border: 1px solid var(--borde);
+      color: var(--texto);
+    }
+
+    footer {
+      border-top: 1px solid var(--borde);
+      padding: 28px 0 40px;
+      color: var(--suave);
+      font-size: 14px;
+      text-align: center;
+    }
+    footer .enlaces a { color: var(--suave); margin: 0 8px; }
+
+    @media (max-width: 600px) {
+      nav { display: none; }
+      .app { grid-template-columns: 1fr; text-align: center; }
+      .app img { margin: 0 auto; }
+      .pildoras, .app .enlaces { justify-content: center; }
+      section { padding: 54px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="barra">
+    <div class="contenido">
+      <a class="marca" href="#inicio"><img src="icono.png" alt="">Enigames Estudio</a>
+      <nav>
+        <a href="#apps">Apps</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <div class="portada">
+      <div class="contenido">
+        <img class="logo" src="logo.png" alt="Enigames">
+        <div><span class="etiqueta">Estudio independiente</span></div>
+        <h1>Apps y juegos hechos en México</h1>
+        <p>Creamos herramientas útiles y experiencias con estilo, pensadas para la gente de aquí. Desde Nuevo León, para todos.</p>
+        <div class="botones">
+          <a class="boton lleno" href="#apps">Ver nuestras apps</a>
+          <a class="boton borde" href="#contacto">Contáctanos</a>
+        </div>
+      </div>
+    </div>
+
+    <section id="apps" class="alterna">
+      <div class="contenido">
+        <h2>Nuestras apps</h2>
+        <p class="sub">Lo que ya estamos construyendo.</p>
+
+        <article class="app">
+          <img src="ubi.png" alt="Ícono de UBI">
+          <div>
+            <h3>UBI</h3>
+            <div class="lema">Los negocios de tu colonia, en un mapa</div>
+            <p>Encuentra taquerías, barberías, talleres, repartidores y más cerca de ti. Haz pedidos, pide citas y cotizaciones por chat, y apoya a los negocios locales.</p>
+            <div class="pildoras">
+              <span>🗺️ Mapa de negocios</span>
+              <span>💬 Pedidos por chat</span>
+              <span>🛵 Repartidores</span>
+              <span>⭐ Opiniones</span>
+            </div>
+            <div class="enlaces">
+              <a class="boton ubi" href="https://play.google.com/store/apps/details?id=com.ubi.cacion.app">Próximamente en Google Play</a>
+              <a class="chico" href="https://ubiappmx.github.io/terminos.html">Términos</a>
+              <a class="chico" href="https://ubiappmx.github.io/privacidad.html">Privacidad</a>
+            </div>
+          </div>
+        </article>
+
+        <div class="pronto">
+          🎮 <b>Muy pronto:</b> más apps y nuestros primeros juegos.
+        </div>
+      </div>
+    </section>
+
+    <section id="nosotros">
+      <div class="contenido">
+        <h2>Nosotros</h2>
+        <p class="sub">Enigames Estudio es un estudio independiente de General Zuazua, Nuevo León.</p>
+        <div class="valores">
+          <div class="valor">
+            <div class="ico">🇲🇽</div>
+            <h3>Hecho aquí</h3>
+            <p>Diseñamos pensando en cómo se vive y se trabaja en México.</p>
+          </div>
+          <div class="valor">
+            <div class="ico">🔒</div>
+            <h3>Tu privacidad primero</h3>
+            <p>No vendemos tus datos ni los usamos para publicidad.</p>
+          </div>
+          <div class="valor">
+            <div class="ico">⚡</div>
+            <h3>Simple y rápido</h3>
+            <p>Apps ligeras, claras y fáciles de usar para cualquier persona.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="alterna contacto">
+      <div class="contenido">
+        <h2>Contacto</h2>
+        <p class="sub">¿Dudas, ideas o quieres trabajar con nosotros? Escríbenos.</p>
+        <a class="correo" href="mailto:enigamesestudios@gmail.com">✉️ enigamesestudios@gmail.com</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="contenido">
+      <div class="enlaces">
+        <a href="https://ubiappmx.github.io/privacidad.html">Aviso de privacidad de UBI</a>·
+        <a href="https://ubiappmx.github.io/eliminar-cuenta.html">Eliminar mi cuenta de UBI</a>
+      </div>
+      <p style="margin-top:10px">© <span id="anio">2026</span> Enigames Estudio · Hecho en Nuevo León, México</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("anio").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
